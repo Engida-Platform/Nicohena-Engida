@@ -15,8 +15,13 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('should return backend api metadata', () => {
+      expect(appController.getHello()).toEqual(
+        expect.objectContaining({
+          name: 'Engida Backend API',
+          status: 'online',
+        }),
+      );
     });
   });
 });

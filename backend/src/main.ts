@@ -96,7 +96,7 @@ async function bootstrap() {
     .build();
 
   const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, swaggerDocument, {
+  const swaggerOptions = {
     swaggerOptions: {
       persistAuthorization: true,
       displayRequestDuration: true,
@@ -104,7 +104,9 @@ async function bootstrap() {
       filter: true,
     },
     customSiteTitle: 'Engida API Documentation',
-  });
+  };
+  SwaggerModule.setup('api/docs', app, swaggerDocument, swaggerOptions);
+  SwaggerModule.setup('docs', app, swaggerDocument, swaggerOptions);
 
   // CORS Configuration
   // Only explicitly allowed origins may send credentialed requests.

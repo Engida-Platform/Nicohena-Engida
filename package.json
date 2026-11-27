@@ -4,6 +4,7 @@
   "private": true,
   "description": "ENGIDA Ethiopian Property Marketplace monorepo workspace",
   "scripts": {
+    "dev": "npm --prefix backend run start:dev",
     "dev:backend": "npm --prefix backend run start:dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build:backend": "npm --prefix backend run build",
